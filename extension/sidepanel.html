@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>DF Auto Redeem</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>DF Auto Redeem</h1>
+    <span id="status" class="badge">Sẵn sàng</span>
+  </header>
+
+  <!-- Nhập danh sách: chỉ hiện khi chưa có lượt chạy -->
+  <section id="inputCard" class="card">
+    <textarea id="codes" spellcheck="false"
+      placeholder="Dán gift code vào đây&#10;mỗi dòng 1 code, hoặc cách nhau bằng dấu phẩy"></textarea>
+    <div class="line">
+      <span id="count" class="muted">0 code</span>
+      <label class="delay">Trễ <input id="delay" type="number" min="1" step="1" value="3"> giây</label>
+    </div>
+    <button id="start" class="primary wide">Bắt đầu</button>
+  </section>
+
+  <!-- Lượt chạy hiện tại -->
+  <section id="runCard" class="card" hidden>
+    <div class="line">
+      <span id="current" class="current"></span>
+      <span id="progressNum" class="num"></span>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="line">
+      <span id="eta" class="muted"></span>
+      <span class="controls">
+        <button id="pause">Tạm dừng</button>
+        <button id="resume" class="primary">Tiếp tục</button>
+        <button id="stop" class="danger">Dừng</button>
+        <button id="newList">Danh sách mới</button>
+      </span>
+    </div>
+    <div id="error" class="error" hidden></div>
+  </section>
+
+  <!-- Kết quả -->
+  <section id="resultsCard" hidden>
+    <div id="chips" class="chips">
+      <button data-group="all" class="chip active">Tất cả <b></b></button>
+      <button data-group="ok" class="chip g-ok">✅ <b></b></button>
+      <button data-group="used" class="chip g-used">⚠️ <b></b></button>
+      <button data-group="bad" class="chip g-bad">❌ <b></b></button>
+      <button data-group="other" class="chip g-other">❓ <b></b></button>
+      <button data-group="pending" class="chip g-pending">Chờ <b></b></button>
+    </div>
+    <div class="line tools">
+      <input id="search" type="search" placeholder="Tìm code…" spellcheck="false">
+      <button id="copy">Copy</button>
+    </div>
+    <div class="muted small">✅ thành công · ⚠️ tài khoản đã đổi nhóm code này · ❌ code hết lượt / không hợp lệ · ❓ khác. Bấm 1 dòng để copy code đó.</div>
+  </section>
+
+  <div id="list" class="list" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

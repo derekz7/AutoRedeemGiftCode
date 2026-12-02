@@ -1,0 +1,10 @@
+node_modules/
+.superpowers/
+
+# chỉ dùng khi phát triển / thiết kế, không cần để dùng extension
+docs/
+spike/
+tests/
+scripts/
+package.json
+extension/icons/*.jpg
