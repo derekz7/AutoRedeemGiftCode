@@ -1,70 +1,60 @@
 # DF Auto Redeem
 
-Chrome extension tự động đổi lần lượt danh sách gift code Delta Force trên
-`https://redeem.df.garena.sg/vi/cdkgarena.html`. Đang chạy vẫn có thể chuyển sang tab khác.
+Extension cho trình duyệt giúp đổi lần lượt cả danh sách gift code Delta Force trên trang
+[redeem.df.garena.sg](https://redeem.df.garena.sg/vi/cdkgarena.html). Bạn dán code vào một lần,
+extension tự nhập từng code và ghi lại kết quả. Trong lúc chạy, bạn vẫn dùng được các tab khác.
+
+Dùng được trên Chrome, Edge, Cốc Cốc và Brave.
 
 ## Cài đặt
 
-Dùng được trên Chrome, Edge, Cốc Cốc, Brave.
+1. Tải file [df-auto-redeem.zip](https://github.com/derekz7/AutoRedeemGiftCode/releases/latest/download/df-auto-redeem.zip).
+2. Giải nén vào một thư mục bạn sẽ giữ lâu dài, ví dụ `D:\DF-Auto-Redeem`. Trình duyệt chạy
+   extension thẳng từ thư mục này, nên sau khi cài đừng xoá hay chuyển nó đi chỗ khác.
+3. Gõ `chrome://extensions` vào thanh địa chỉ (Edge thì gõ `edge://extensions`).
+4. Bật Developer mode ở góc trên bên phải.
+5. Bấm Load unpacked, chọn thư mục vừa giải nén. Đó phải là thư mục có file `manifest.json` nằm
+   ngay bên trong.
+6. Bấm biểu tượng mảnh ghép 🧩 trên thanh công cụ và ghim DF Auto Redeem để lần sau bấm cho nhanh.
 
-1. Tải file **[df-auto-redeem.zip](https://github.com/derekz7/AutoRedeemGiftCode/releases/latest/download/df-auto-redeem.zip)**
-   (bản mới nhất, xem các bản ở trang [Releases](https://github.com/derekz7/AutoRedeemGiftCode/releases)).
-2. Giải nén vào một thư mục **cố định**, ví dụ `D:\DF-Auto-Redeem`. Đừng xoá hay di chuyển thư mục
-   này sau khi cài, vì trình duyệt đọc extension trực tiếp từ đó.
-3. Mở `chrome://extensions`, bật **Developer mode** (góc trên bên phải).
-4. Bấm **Load unpacked**, chọn thư mục vừa giải nén (thư mục có file `manifest.json`).
-5. Bấm icon 🧩 trên thanh công cụ, ghim **DF Auto Redeem** cho dễ dùng.
-6. Mở (hoặc **tải lại**) trang đổi code và đăng nhập.
+Thỉnh thoảng trình duyệt sẽ nhắc tắt các extension đang chạy ở chế độ developer. Bạn cứ bỏ qua
+thông báo đó.
 
-Nếu trình duyệt hiện thông báo "tắt extension ở chế độ developer", hãy bấm bỏ qua.
+## Cập nhật bản mới
 
-### Cập nhật bản mới
+1. Tải lại file zip ở link trên. Link này luôn trỏ tới bản mới nhất.
+2. Giải nén đè vào đúng thư mục cũ.
+3. Vào `chrome://extensions`, bấm nút ↻ trên thẻ DF Auto Redeem.
+4. Tải lại trang đổi code.
 
-1. Tải lại file zip ở trên, giải nén **đè** vào đúng thư mục cũ.
-2. Vào `chrome://extensions`, bấm nút ↻ (tải lại) ở thẻ DF Auto Redeem.
-3. Tải lại trang đổi code.
+## Cách dùng
 
-### Phát hành bản mới (dành cho người phát triển)
+1. Mở trang đổi code và đăng nhập. Nếu trang đã mở từ trước khi cài extension, hãy tải lại trang.
+2. Bấm biểu tượng extension để mở thanh bên.
+3. Dán danh sách code, mỗi dòng một code hoặc cách nhau bằng dấu phẩy. Code bị trùng sẽ tự được bỏ.
+4. Chọn thời gian nghỉ giữa hai code (mặc định 3 giây, ít nhất 1 giây) rồi bấm Bắt đầu.
+5. Bạn có thể Tạm dừng, Tiếp tục hoặc Dừng bất cứ lúc nào. Đóng thanh bên thì việc đổi code vẫn
+   chạy tiếp.
+6. Để lấy lại một nhóm code, bấm nút lọc (✅ ⚠️ ❌ ❓ Chờ) hoặc gõ vào ô tìm, rồi bấm Copy. Bấm vào
+   một dòng nếu chỉ cần copy code đó.
 
-Tăng `version` trong `extension/manifest.json`, commit, rồi tạo tag trùng version:
+Nếu bạn đóng tab đổi code hoặc tab bị mất kết nối, extension sẽ dừng và báo lỗi. Mở hoặc tải lại
+trang rồi bấm Tiếp tục.
 
-```
-git tag v1.0.1
-git push origin main v1.0.1
-```
-
-GitHub Actions sẽ tự nén thư mục `extension/` và tạo release kèm `df-auto-redeem.zip`.
-
-## Sử dụng
-
-1. Bấm icon extension để mở thanh bên.
-2. Dán danh sách code (mỗi dòng 1 code, hoặc cách nhau bằng dấu phẩy). Code trùng tự bị bỏ.
-3. Chọn độ trễ giữa các code (mặc định 3 giây, tối thiểu 1 giây), rồi bấm **Bắt đầu**.
-4. Có thể **Tạm dừng / Tiếp tục / Dừng** bất kỳ lúc nào. Đóng thanh bên không làm dừng việc đổi code.
-5. Bấm các nút lọc (✅ ⚠️ ❌ ❓ Chờ) hoặc gõ vào ô tìm, rồi bấm **Copy** để lấy các code đang hiện. Bấm vào 1 dòng để copy riêng code đó.
-
-### Ý nghĩa kết quả
+## Ý nghĩa kết quả
 
 | Kết quả | Nghĩa |
 |---|---|
-| ✅ Thành công | Server trả mã `0` |
-| ⚠️ Đã đổi rồi | Mã `400067`: tài khoản đã đổi một code thuộc nhóm này rồi |
-| ❌ Hết lượt | Mã `400068`: code đã hết lượt đổi |
-| ❌ Không hợp lệ | Mã `400073`: code sai hoặc không tồn tại |
-| ⏳ Thao tác quá nhanh | Server báo đổi quá nhanh. Extension tự tăng độ trễ (tối đa 30 giây) và thử lại 3 lần |
-| ❓ Không phản hồi | Sau 15 giây chưa có kết quả, đã thử lại 1 lần |
-| ❓ *câu của server* (mã N) | Mã chưa được phân loại. Rê chuột lên để xem câu gốc |
-| ❓ Chưa rõ (có thể đã đổi) | Extension bị Chrome tắt đúng lúc đang gửi code đó. Không tự gửi lại; hãy kiểm tra trong game |
+| ✅ Thành công | Đổi code thành công |
+| ⚠️ Đã đổi rồi | Tài khoản của bạn đã đổi một code cùng loại trước đó |
+| ❌ Hết lượt | Code đã hết lượt đổi |
+| ❌ Không hợp lệ | Code sai hoặc không tồn tại |
+| ⏳ Thao tác quá nhanh | Trang báo đổi quá nhanh. Extension tự nghỉ lâu hơn (tối đa 30 giây) và thử lại tối đa 3 lần |
+| ❓ Không phản hồi | Đợi 15 giây vẫn không có kết quả, kể cả sau khi đã thử lại một lần |
+| ❓ kèm một câu thông báo | Trang trả về một thông báo extension chưa biết. Rê chuột lên dòng đó để xem nguyên văn |
+| ❓ Chưa rõ (có thể đã đổi) | Extension bị trình duyệt tắt đúng lúc đang gửi code này. Extension không tự gửi lại, bạn hãy kiểm tra trong game |
 
-Nếu tab đổi code bị đóng hoặc mất kết nối, extension dừng lại và báo lỗi. Mở lại hoặc tải lại
-trang rồi bấm **Tiếp tục**.
+## Lưu ý
 
-### Bổ sung mã kết quả
-
-Khi gặp mã mới (ví dụ mã cho "code hết hạn"), thêm vào `KNOWN_CODES` trong
-`extension/lib/results.js`, rồi bấm nút tải lại extension trong `chrome://extensions`.
-
-## ⚠️ Bảo mật
-
-Request đổi code của trang có chứa `token` đăng nhập. Extension không lưu và không hiển thị nó.
-Tuy vậy, **đừng chia sẻ** ảnh chụp tab Network/DevTools của trang đổi code.
+Extension không lưu thông tin đăng nhập của bạn. Dù vậy, đừng gửi cho ai ảnh chụp màn hình
+DevTools (tab Network) khi đang mở trang đổi code, vì trong đó có mã đăng nhập tài khoản.
