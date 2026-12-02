@@ -5,9 +5,35 @@ Chrome extension tự động đổi lần lượt danh sách gift code Delta Fo
 
 ## Cài đặt
 
-1. Mở `chrome://extensions`, bật **Developer mode**.
-2. Bấm **Load unpacked**, chọn thư mục `extension/`.
-3. Mở (hoặc **tải lại**) trang đổi code và đăng nhập.
+Dùng được trên Chrome, Edge, Cốc Cốc, Brave.
+
+1. Tải file **[df-auto-redeem.zip](https://github.com/derekz7/AutoRedeemGiftCode/releases/latest/download/df-auto-redeem.zip)**
+   (bản mới nhất, xem các bản ở trang [Releases](https://github.com/derekz7/AutoRedeemGiftCode/releases)).
+2. Giải nén vào một thư mục **cố định**, ví dụ `D:\DF-Auto-Redeem`. Đừng xoá hay di chuyển thư mục
+   này sau khi cài, vì trình duyệt đọc extension trực tiếp từ đó.
+3. Mở `chrome://extensions`, bật **Developer mode** (góc trên bên phải).
+4. Bấm **Load unpacked**, chọn thư mục vừa giải nén (thư mục có file `manifest.json`).
+5. Bấm icon 🧩 trên thanh công cụ, ghim **DF Auto Redeem** cho dễ dùng.
+6. Mở (hoặc **tải lại**) trang đổi code và đăng nhập.
+
+Nếu trình duyệt hiện thông báo "tắt extension ở chế độ developer", hãy bấm bỏ qua.
+
+### Cập nhật bản mới
+
+1. Tải lại file zip ở trên, giải nén **đè** vào đúng thư mục cũ.
+2. Vào `chrome://extensions`, bấm nút ↻ (tải lại) ở thẻ DF Auto Redeem.
+3. Tải lại trang đổi code.
+
+### Phát hành bản mới (dành cho người phát triển)
+
+Tăng `version` trong `extension/manifest.json`, commit, rồi tạo tag trùng version:
+
+```
+git tag v1.0.1
+git push origin main v1.0.1
+```
+
+GitHub Actions sẽ tự nén thư mục `extension/` và tạo release kèm `df-auto-redeem.zip`.
 
 ## Sử dụng
 

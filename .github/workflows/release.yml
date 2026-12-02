@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiểm tra tag khớp version trong manifest
+        run: |
+          V=$(node -p "require('./extension/manifest.json').version")
+          if [ "v$V" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME khác version trong manifest (v$V)"
+            exit 1
+          fi
+
+      - name: Nén extension
+        run: cd extension && zip -r ../df-auto-redeem.zip . -x '*.jpg'
+
+      - name: Tạo release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" df-auto-redeem.zip --title "$GITHUB_REF_NAME" --generate-notes
